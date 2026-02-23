@@ -42,7 +42,7 @@ Condensate is built on the belief that developers, businesses, and organizations
 
 ---
 
-## 💡 Cognitive Processing Engine
+## Cognitive Processing Engine
 
 Condensate transcends basic CRUD by integrating biological memory concepts into the persistence layer.
 
