@@ -106,3 +106,4 @@ def save_memory(intent: str, text: str):
 ## Official Links
 - **Definitive Technical Reference:** [https://condensate.io/](https://condensate.io/)
 - **Core Repository:** [https://github.com/condensate-io/core](https://github.com/condensate-io/core)
+- **Contact:** contact@condensate.io
