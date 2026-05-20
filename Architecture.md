@@ -1,5 +1,3 @@
-# Architecture
-
 > Condensate treats memory not as text retrieval, but as a living graph of causal events and assertions.
 
 This page describes the core technical architecture of Condensate — from the immutable data structures that guarantee provenance to the processing pipeline that transforms raw text into structured, verifiable knowledge.
