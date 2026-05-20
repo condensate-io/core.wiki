@@ -1,161 +1,110 @@
+# Getting Started
 
-## 1. Prerequisites
-- **Docker & Docker Compose**
-- **Ollama** (for local LLM support) or an **OpenAI API Key**.
-
-## 2. Installation
-
-Clone the repository and start the stack:
-```bash
-git clone https://github.com/condenstate-io/core
-cd core
-docker-compose up -d
-```
-
-The system will be available at:
-- **Admin Dashboard**: `http://localhost:8000`
-- **API**: `http://localhost:8000/api/v1`
-- **MCP**: `http://localhost:8000/mcp`
-
-## 3. Initial Configuration
-
-1. Open the **Admin Dashboard**.
-2. Go to the **Settings** (LLM Configuration) tab.
-3. Configure your endpoint:
-   - **Local**: Base URL `http://localhost:11434/v1`, Model `phi3`.
-   - **Cloud**: Base URL `https://api.openai.com/v1`, Model `gpt-4-turbo`, and your API Key.
-4. Go to the **API Keys** tab and create a new key for your project.
-
-## 4. Ingesting Data
-
-Condensate provides multiple ingestion methods to fit your workflow.
-
-### Via CLI (Quickest)
-
-Both Python and Rust provide a `condensate` command-line tool:
-
-```bash
-# Set your endpoint and API key
-export CONDENSATE_URL=http://localhost:8000
-export CONDENSATE_API_KEY=<YOUR_API_KEY>
-
-# Ingest a memory
-condensate ingest "Project X is migrating to Postgres v15"
-
-# Retrieve memories
-condensate recall "What database is Project X using?"
-```
-
-**Installation:**
-- Python: `pip install condensate`
-- Rust: `cargo install condensate`
+Welcome to Condensate! This guide will walk you through spinning up your first instance of the Condensate Memory Operating System and integrating it with a simple agent using the Python SDK.
 
 ---
 
-### Via Python SDK
+## Quickstart via Docker Compose
+
+The easiest way to get Condensate running locally is via Docker Compose. This will spin up the Condensate Core API, the Admin Dashboard, Qdrant (for vector storage), and Ollama (for local inference if configured).
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/condensate-io/core
+cd core
+```
+
+### 2. Configure Environment Variables
+
+Copy the example environment file and configure it as needed. For a basic local setup, the defaults in `.env.example` are usually sufficient.
+
+```bash
+cp .env.example .env
+```
+
+If you plan to use external LLMs (like OpenAI or Anthropic) instead of local inference, be sure to set your API keys in the `.env` file.
+
+### 3. Start the Services
+
+```bash
+docker compose up -d
+```
+
+This will start:
+- **Core API**: `http://localhost:8000`
+- **Admin Dashboard**: `http://localhost:3010`
+- **Qdrant**: `http://localhost:6333`
+
+---
+
+## Creating Projects and API Keys
+
+Before you can ingest memory, you need to create a Project and an associated API Key. Condensate uses a strict multi-tenant model where all data is scoped to a specific project.
+
+You can do this via the Admin Dashboard (`http://localhost:3010`) or via the admin REST endpoints.
+
+```bash
+curl -X POST http://localhost:8000/api/admin/projects \
+  -H "Authorization: Basic YWRtaW46YWRtaW4=" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "My First Agent Swarm", "api_key_name": "default-key"}'
+```
+
+This will return a JSON response containing your new `project_id` and `api_key`. Save the `api_key` securely!
+
+---
+
+## First Ingestion (Python SDK)
+
+Now that you have a project and an API key, let's store your first episodic memory using the [[SDKs-and-Integration|Python SDK]].
+
+First, install the SDK:
+
+```bash
+pip install condensate
+```
+
+Then, run the following Python script:
 
 ```python
 from condensate import CondensateClient
 
-client = CondensateClient(
-    base_url="http://localhost:8000",
-    api_key="<YOUR_API_KEY>"
+# Initialize the client with your core URL and the API key you generated
+client = CondensateClient("http://localhost:8000", api_key="sk-your-key")
+
+# Store an episodic memory
+response = client.store_memory(
+    content="The user loves building autonomous agents and prefers Python.",
+    type="episodic",
+    source="chat"
 )
 
-# Ingest a memory
-item_id = client.add_item(
-    text="Project X is migrating to Postgres v15",
-    source="api"
+print(f"Stored memory: {response}")
+```
+
+Behind the scenes, Condensate will route this memory through its L3 Condenser pipeline, run Named Entity Recognition (NER), canonicalize entities, and weave it into your project's cryptographic Merkle-DAG.
+
+---
+
+## 🔍 Retrieving Memory
+
+Once memories are stored and condensed, your agents can query the memory graph.
+
+```python
+# Retrieve context for an agent
+context = client.retrieve(
+    query="What languages does the user prefer?",
+    strategy="hybrid" # Uses both vector similarity and graph traversal
 )
-print(f"Ingested: {item_id}")
 
-# Retrieve memories
-result = client.retrieve("What database is Project X using?")
-print(result["answer"])
+print(context)
 ```
 
-**Installation:** `pip install condensate`
+Condensate returns verified, logically consistent context by traversing the causal graph, completely avoiding the [[The-Problem#contradiction-blindness|Contradiction Blindness]] typical of standard vector databases.
 
 ---
 
-### Via Rust SDK
-
-```rust
-use condensate::{CondensateClient, EpisodicItem};
-
-fn main() {
-    let client = CondensateClient::new(
-        "http://localhost:8000",
-        "<YOUR_API_KEY>"
-    );
-
-    // Ingest a memory
-    let item_id = client.add_item(
-        "Project X is migrating to Postgres v15",
-        "api"
-    ).unwrap();
-    println!("Ingested: {}", item_id);
-
-    // Retrieve memories
-    let result = client.retrieve("What database is Project X using?").unwrap();
-    println!("Answer: {:?}", result.answer);
-}
-```
-
-**Installation:** Add to `Cargo.toml`:
-```toml
-[dependencies]
-condensate = "0.1"
-```
-
----
-
-### Via Node/TypeScript SDK
-
-```typescript
-import { CondensatesClient } from '@condensate/sdk';
-
-const client = new CondensatesClient(
-    'http://localhost:8000',
-    '<YOUR_API_KEY>'
-);
-
-// Ingest a memory
-const item = await client.addItem({
-    project_id: '<YOUR_PROJECT_ID>',
-    source: 'api',
-    text: 'Project X is migrating to Postgres v15'
-});
-console.log(`Ingested: ${item.id}`);
-```
-
-**Installation:** `npm install @condensate/sdk`
-
----
-
-### Via MCP (Model Context Protocol)
-
-If you're using an MCP-compatible AI client (e.g., Claude Desktop), install the bridge:
-
-```bash
-npm install -g @condensate/core
-```
-
-Then configure your MCP client to use `condensate-mcp` as a server. The AI will automatically have access to `store_memory` and `trigger_data_source` tools.
-
----
-
-### Via REST API (curl)
-
-```bash
-curl -X POST http://localhost:8000/api/v1/episodic \
-     -H "Authorization: Bearer <YOUR_API_KEY>" \
-     -H "Content-Type: application/json" \
-     -d '{
-       "source": "api",
-       "text": "Project X is migrating to Postgres v15"
-     }'
-```
-
-## 5. Visualizing the Graph
-Once ingested, wait ~30 seconds for the **Condenser** to process the memory. Navigate to the **Ontology Graph** view in the dashboard to see "Project X" and "Postgres v15" appear as canonical nodes with a synthesized relationship.
+**Next Steps**: 
+- Read about the [[Architecture]] to understand how the memory is structured.
+- Learn how the [[Synapse-Engine]] automatically surfaces relevant memories over time.
