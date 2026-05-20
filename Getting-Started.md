@@ -1,5 +1,3 @@
-# Getting Started
-
 Welcome to Condensate! This guide will walk you through spinning up your first instance of the Condensate Memory Operating System and integrating it with a simple agent using the Python SDK.
 
 ---
