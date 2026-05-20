@@ -1,5 +1,3 @@
-# Security and Threat Model
-
 Condensate is designed to operate as the central nervous system for multi-agent swarms. Because it handles highly sensitive cognitive data and system states, security and data sovereignty are foundational to its architecture.
 
 ---
