@@ -1,6 +1,3 @@
-# Getting Started with Condensate
-
-Welcome to Condensate, the "Memory Condensate OS" for AI agents. This guide will help you set up the system and run your first memory ingestion.
 
 ## 1. Prerequisites
 - **Docker & Docker Compose**
