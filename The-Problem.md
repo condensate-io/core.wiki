@@ -1,3 +1,4 @@
+
 > As AI agents move from experimental chatbots to autonomous, long-running processes, their bottleneck shifts from reasoning capabilities to **state management**.
 
 Current AI memory architectures are built for document search. Condensate is built for cognition. This page explains the five critical failure modes that Condensate was designed to solve.
