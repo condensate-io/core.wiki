@@ -1,3 +1,4 @@
+
 At the heart of Condensate's [[Architecture]] is the **Synapse Engine** — a system that moves AI memory from passive storage to active, dynamic cognition.
 
 Traditional vector databases act like filing cabinets: they only return what you explicitly ask for based on semantic similarity. The Synapse Engine behaves more like a biological brain, dynamically strengthening connections between concepts over time.
@@ -32,7 +33,7 @@ The Synapse Engine runs continuous background processes (similar to biological s
 
 ---
 
-## Temporal Decay
+## 📉 Temporal Decay
 
 Not all memories are equally important forever. The Synapse Engine implements **Temporal Decay**.
 
