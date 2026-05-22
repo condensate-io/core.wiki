@@ -1,5 +1,4 @@
 
-
 ---
 
 ### Is Condensate a vector database?
