@@ -1,3 +1,4 @@
+
 Welcome to Condensate! This guide will walk you through spinning up your first instance of the Condensate Memory Operating System and integrating it with a simple agent using the Python SDK.
 
 ---
@@ -85,7 +86,7 @@ Behind the scenes, Condensate will route this memory through its L3 Condenser pi
 
 ---
 
-## 🔍 Retrieving Memory
+## Retrieving Memory
 
 Once memories are stored and condensed, your agents can query the memory graph.
 
