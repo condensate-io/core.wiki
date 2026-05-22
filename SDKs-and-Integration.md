@@ -1,3 +1,5 @@
+# SDKs and Integration
+
 Condensate is designed to be the canonical memory substrate for AI agent swarms, and as such, it provides first-class support across multiple languages and ecosystems. Whether you are building an agent in Python, a frontend in TypeScript, or a high-performance system in Rust or Go, Condensate provides native SDKs to seamlessly integrate verified, multi-agent causal memory.
 
 ---
